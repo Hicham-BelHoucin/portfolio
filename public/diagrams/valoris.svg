@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" font-family="Manrope, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Valoris Management platform architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#62636c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="598" height="468" rx="12" fill="#f8f6f0" stroke="#d9d5ca" stroke-width="2"/>
+
+  <rect x="20" y="330" width="560" height="122" rx="10" fill="none" stroke="#62636c" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+  <g fill="none" stroke="#62636c" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M82.5 82 V124"/>
+    <path d="M220 82 V124"/>
+    <path d="M357.5 82 V124"/>
+    <path d="M517.5 82 V124"/>
+    <path d="M220 176 V218"/>
+    <path d="M517.5 228 V255 H422"/>
+    <path d="M115 290 V356"/>
+    <path d="M290 290 V356"/>
+    <path d="M400 290 V310 H475 V356"/>
+  </g>
+
+  <g stroke-width="2">
+    <rect x="20" y="24" width="125" height="58" rx="8" fill="#ecebfb" stroke="#5958d7"/>
+    <rect x="157.5" y="24" width="125" height="58" rx="8" fill="#ecebfb" stroke="#5958d7"/>
+    <rect x="295" y="24" width="125" height="58" rx="8" fill="#ffffff" stroke="#62636c" stroke-dasharray="6 4"/>
+    <rect x="455" y="24" width="125" height="58" rx="8" fill="#ffffff" stroke="#62636c"/>
+    <rect x="20" y="126" width="400" height="50" rx="8" fill="#ffffff" stroke="#62636c"/>
+    <rect x="455" y="126" width="125" height="102" rx="8" fill="#ecebfb" stroke="#5958d7"/>
+    <rect x="20" y="220" width="400" height="70" rx="8" fill="#ecebfb" stroke="#5958d7"/>
+    <rect x="40" y="358" width="150" height="66" rx="8" fill="#ffffff" stroke="#5958d7"/>
+    <rect x="215" y="358" width="150" height="66" rx="8" fill="#ffffff" stroke="#5958d7"/>
+    <rect x="390" y="358" width="170" height="66" rx="8" fill="#ffffff" stroke="#5958d7"/>
+  </g>
+
+  <g text-anchor="middle" fill="#20232e" font-size="15" font-weight="700">
+    <text x="82.5" y="50">Client portal</text>
+    <text x="220" y="50">Backoffice</text>
+    <text x="357.5" y="50">Public website</text>
+    <text x="517.5" y="50">Email</text>
+    <text x="220" y="148">Reverse proxy layer</text>
+    <text x="517.5" y="152">Ingestion</text>
+    <text x="220" y="249">Django backend</text>
+    <text x="115" y="387">PostgreSQL</text>
+    <text x="290" y="387">Redis</text>
+    <text x="475" y="387">MinIO</text>
+  </g>
+  <g text-anchor="middle" fill="#4a4b54" font-size="12">
+    <text x="82.5" y="69">clients</text>
+    <text x="220" y="69">staff</text>
+    <text x="357.5" y="69">built by others</text>
+    <text x="517.5" y="69">authorised senders</text>
+    <text x="220" y="166">routes requests to the backend</text>
+    <text x="517.5" y="172" font-size="11">extract attachments</text>
+    <text x="517.5" y="190" font-size="11">match to client</text>
+    <text x="517.5" y="208" font-size="11">unmatched → review</text>
+    <text x="220" y="270">JWT · TOTP 2FA · roles · audit trail</text>
+    <text x="115" y="407">data</text>
+    <text x="290" y="407">cache</text>
+    <text x="475" y="407">encrypted documents</text>
+  </g>
+  <g fill="#4a4b54" font-size="12" font-style="italic">
+    <text x="36" y="444">Private services, not exposed publicly</text>
+    <text x="482" y="303">signed URLs</text>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="Manrope, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>L'Opinion platform architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#62636c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="598" height="398" rx="12" fill="#f8f6f0" stroke="#d9d5ca" stroke-width="2"/>
+
+  <g fill="none" stroke="#62636c" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M105 82 V128"/>
+    <path d="M295 82 V128"/>
+    <path d="M75 196 V246"/>
+    <path d="M200 196 V246"/>
+    <path d="M325 196 V246"/>
+    <path d="M500 82 V128"/>
+    <path d="M500 196 V350 H75 V318"/>
+  </g>
+
+  <g stroke-width="2">
+    <rect x="20" y="24" width="170" height="58" rx="8" fill="#ffffff" stroke="#62636c"/>
+    <rect x="210" y="24" width="170" height="58" rx="8" fill="#ffffff" stroke="#62636c"/>
+    <rect x="420" y="24" width="160" height="58" rx="8" fill="#ffffff" stroke="#62636c" stroke-dasharray="6 4"/>
+    <rect x="20" y="130" width="360" height="66" rx="8" fill="#ecebfb" stroke="#5958d7"/>
+    <rect x="420" y="130" width="160" height="66" rx="8" fill="#ecebfb" stroke="#5958d7"/>
+    <rect x="20" y="248" width="110" height="68" rx="8" fill="#ffffff" stroke="#5958d7"/>
+    <rect x="145" y="248" width="110" height="68" rx="8" fill="#ffffff" stroke="#5958d7"/>
+    <rect x="270" y="248" width="110" height="68" rx="8" fill="#ffffff" stroke="#5958d7"/>
+  </g>
+
+  <g text-anchor="middle" fill="#20232e" font-size="15" font-weight="700">
+    <text x="105" y="50">Newsroom CMS</text>
+    <text x="295" y="50">Public website</text>
+    <text x="500" y="50">Legacy site</text>
+    <text x="200" y="157">NestJS API</text>
+    <text x="500" y="157">Migration</text>
+    <text x="75" y="277">PostgreSQL</text>
+    <text x="200" y="277">Redis</text>
+    <text x="325" y="277">S3 storage</text>
+  </g>
+  <g text-anchor="middle" fill="#4a4b54" font-size="12">
+    <text x="105" y="69">editors</text>
+    <text x="295" y="69">readers</text>
+    <text x="500" y="69">no export API</text>
+    <text x="200" y="177">CMS + public APIs · scheduled jobs</text>
+    <text x="500" y="177">Node.js · Puppeteer</text>
+    <text x="75" y="297">via Prisma</text>
+    <text x="200" y="297">cache</text>
+    <text x="325" y="297">media · PDFs</text>
+  </g>
+  <g fill="#4a4b54" font-size="12" font-style="italic">
+    <text x="508" y="112">crawl</text>
+    <text x="300" y="372" text-anchor="middle">one-off load: 60,000 articles + metadata</text>
+  </g>
+</svg>
