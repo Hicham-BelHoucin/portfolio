@@ -502,7 +502,7 @@ function App() {
 
         <section className="section projects-section" id="projects">
           <div className="portfolio-shell">
-            <div className="projects-heading reveal"><div><p className="section-kicker">03 / Selected projects</p><h2>Built to be <em>useful.</em></h2></div><p>From enterprise financial platforms to large migrations and independent tools—<br />tested systems engineered for reliability.</p></div>
+            <div className="projects-heading reveal"><div><p className="section-kicker">03 / Featured Projects</p><h2>Built to be <em>useful.</em></h2></div><p>From enterprise financial platforms to large migrations and independent tools—<br />tested systems engineered for reliability.</p></div>
             <div className="projects-grid">
               {projects.map((project) => <article className="project-card reveal" key={project.number}>
                 <div className="project-visual"><span className="project-number">{project.number} / PROJECT</span><div className={`project-glyph glyph-${project.number}`} aria-hidden="true"><span /><span /><span /></div><span className="visual-caption">{project.caption}</span></div>
@@ -528,14 +528,12 @@ function App() {
                     >
                       Architecture Details
                     </button>
-                    {project.links.map((link) => link.href
-                      ? <a key={link.label} href={link.href} target="_blank" rel="noreferrer" aria-label={`${link.label} for ${project.title}`}>{link.label}<ArrowUpRight size={13} /></a>
-                      : <button className="placeholder-link" key={link.label} type="button" onClick={() => setActiveModalProject(project)} aria-label={`${link.label} note for ${project.title}`}>{link.label}<ArrowUpRight size={13} /></button>)}
+                    {project.links.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer" aria-label={`${link.label} for ${project.title}`}>{link.label}<ArrowUpRight size={13} /></a>)}
                   </div>
                   <p className="project-placeholder-note">{project.note}</p>
                 </div>
               </article>)}
-              <article className="coming-card reveal"><span className="section-kicker">04 / In progress</span><div className="coming-mark">+</div><div><h3>Something is taking shape.</h3><p>Active exploration in AI-assisted pipelines and new tools.</p></div><span className="coming-foot">NEW RELEASES SOON</span></article>
+              <article className="coming-card reveal"><span className="section-kicker">In progress</span><div className="coming-mark">+</div><div><h3>Something is taking shape.</h3><p>Active exploration in AI-assisted pipelines and new tools.</p></div><span className="coming-foot">NEW RELEASES SOON</span></article>
             </div>
           </div>
           <p className="project-notice" aria-live="polite">{projectNotice}</p>
@@ -663,7 +661,7 @@ function App() {
                   ) : (
                     <p className="case-study-overview">{content}</p>
                   )}
-                  {key === 'architecture' && caseStudy.diagram && (
+                  {key === 'architecture' && (
                     <img className="case-study-diagram" src={caseStudy.diagram} alt={caseStudy.diagramAlt} />
                   )}
                 </section>
@@ -679,7 +677,7 @@ function App() {
 
             <div className="case-study-actions">
               <span className="case-study-note">{activeModalProject.note}</span>
-              {activeModalProject.links.map((link) => link.href ? (
+              {activeModalProject.links.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
@@ -690,10 +688,6 @@ function App() {
                 >
                   {link.label} <ArrowUpRight size={14} />
                 </a>
-              ) : (
-                <span className="tag" key={link.label} style={{ color: 'var(--accent-hex)' }}>
-                  {link.label}
-                </span>
               ))}
             </div>
           </div>

@@ -57,7 +57,7 @@ export type CaseStudy = {
   ownership: string[];
   architecture: string;
   /** Path to the architecture diagram image, served from the site root. */
-  diagram?: string;
+  diagram: string;
   diagramAlt: string;
   keyDecision: string;
   outcome: string;
@@ -127,9 +127,9 @@ export const projects: Project[] = [
       ],
       architecture: "A Django backend serves the client portal, the administrative backoffice and public fund-data APIs. Authentication uses JWT sessions, TOTP two-factor authentication, role-based permissions, login throttling and audit trails. An email-ingestion workflow accepts documents from authorised senders, extracts PDF and Excel attachments and matches them to clients. Documents are stored encrypted in MinIO and served through signed URLs. It runs in Docker on Inwi's enterprise Virtual Data Center behind layered Nginx and Caddy reverse proxies, with PostgreSQL, Redis and MinIO as private services.",
       diagram: '/diagrams/valoris.svg',
-      diagramAlt: 'Architecture of the Valoris Management platform: the client portal, the staff backoffice and the public website (built by other developers) reach a Django backend through a reverse proxy layer. The backend handles JWT sessions, TOTP two-factor authentication, roles and audit trails, and uses PostgreSQL, Redis and MinIO as private services that are not exposed publicly. Emails from authorised senders go to an ingestion step that extracts attachments and matches them to clients, sending unmatched documents to staff review. Documents are stored encrypted in MinIO and served through signed URLs.',
-      keyDecision: 'For automated document intake, the system never guesses. Only authorised senders are ingested, and a document that cannot be matched to a client goes to a staff review queue instead of being filed automatically. Clients only ever reach a document through a signed URL.',
-      outcome: "The platform is in production on Inwi's enterprise Virtual Data Center, used by clients through the portal and by staff through the backoffice.",
+      diagramAlt: 'Architecture of the Valoris Management platform: the client portal, the staff backoffice and the public website (built by other developers) reach a Django backend through a reverse proxy layer. The backend handles JWT sessions, TOTP two-factor authentication, roles and audit trails, and uses PostgreSQL, Redis and MinIO as private services that are not exposed publicly. Emails from authorised senders go to an ingestion step that extracts attachments and matches them to clients, routing unmatched documents to review. Documents are stored encrypted in MinIO and served through signed URLs.',
+      keyDecision: 'For automated document intake, I limited ingestion to authorised senders and added an unmatched-document review step, so documents that cannot be matched to a client are reviewed rather than filed automatically. Documents are stored encrypted and delivered through signed URLs.',
+      outcome: "The platform is deployed in production on Inwi's enterprise Virtual Data Center, with a client portal for clients and an administrative backoffice for staff.",
     },
     stack: ['Django', 'PostgreSQL', 'Redis', 'Docker', 'MinIO', 'Nginx', 'TOTP 2FA'],
     links: [],
