@@ -1,9 +1,8 @@
 export const profile = {
   name: 'Hicham Bel Houcin',
   email: 'belhoucin.hicham@gmail.com',
-  phone: '+212 676793918',
   website: 'https://hicham-belhoucin.vercel.app',
-  cvTarget: '',
+  cvTarget: '/cv.pdf',
   github: 'https://github.com/Hicham-BelHoucin',
   linkedin: 'https://www.linkedin.com/in/hicham-bel-houcin/',
 };
@@ -22,7 +21,7 @@ export const experiences = [
     dates: 'Nov 2024 – Present',
     current: true,
     bullets: [
-      'Built the complete Django backend, client portal, and administrative backoffice for Valoris Management financial platform with TOTP 2FA, JWT auth, and role-based access control.',
+      'Built the complete Django backend for the Valoris Management financial platform, now in production, with TOTP 2FA, JWT auth, role-based access control, and its client portal and administrative backoffice.',
       'Designed and engineered the newsroom CMS and backend architecture from scratch for L\'Opinion using NestJS, Prisma, and PostgreSQL.',
       'Architected a custom scraping and data migration pipeline with Node.js and Puppeteer to extract and transfer 60,000 historical articles and rich metadata with zero data loss.',
       'Built automated document workflows including authorized email ingestion, PDF/Excel attachment parsing, signed URLs, and production deployment on Inwi Virtual Data Center.',
@@ -46,9 +45,10 @@ export const experiences = [
     dates: 'Nov 2023 – May 2024',
     current: false,
     bullets: [
-      'Developed NestJS REST APIs and Next.js / Material UI administrative backoffices for a bilingual Arabic/English streaming platform.',
-      'Implemented HTTP range-requests for smooth video playback, watch-progress tracking, live-stream scheduling, and Stripe recurring subscriptions.',
-      'Built contributor submission and editorial approval workflows, role-based authorization, and an integrated customer support ticketing system.',
+      'Contributed to the British Arab Community bilingual Arabic/English streaming platform as part of the development team.',
+      'Built NestJS REST APIs with Prisma, JWT authentication, and role-based authorization, plus Next.js / Material UI administrative backoffices.',
+      'Integrated Stripe recurring subscriptions and implemented HTTP range requests for video playback with watch-progress tracking.',
+      'Built contributor submission and editorial approval workflows, live-stream scheduling, and support ticketing.',
     ],
   },
 ];
@@ -159,18 +159,17 @@ export const projects: Project[] = [
 ];
 export const skillGroups = [
   { title: 'Backend Engineering', skills: ['NestJS', 'Django', 'Node.js', 'REST APIs', 'TOTP / 2FA', 'RBAC', 'Background Jobs'] },
-  { title: 'Frontend Development', skills: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Angular', 'Tailwind CSS', 'Material UI'] },
   { title: 'Databases & Data', skills: ['PostgreSQL', 'Prisma', 'Redis', 'Data Migration (60k)', 'ETL Pipelines', 'Web Scraping', 'SQL'] },
   { title: 'DevOps & Infrastructure', skills: ['Docker', 'Docker Compose', 'Linux / VPS', 'Inwi VDC', 'Nginx', 'MinIO', 'GitLab CI/CD', 'Cloudflare'] },
   { title: 'Languages', skills: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'C', 'C++'] },
-  { title: 'Professional Strengths', skills: ['Full Architectural Ownership', 'Security & Auth', 'Data Pipelines', 'Technical SEO', 'Product Delivery'] },
+  { title: 'Frontend Development', skills: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Angular', 'Tailwind CSS', 'Material UI'] },
 ];
 export const virtualFiles = [
   { name: 'about.md', size: '1.2 KB', desc: 'Background & engineering overview' },
   { name: 'lopinion-migration.md', size: '3.8 KB', desc: '60,000 Articles Puppeteer Migration & NestJS CMS' },
   { name: 'valoris-management.md', size: '3.4 KB', desc: 'Enterprise Financial Platform (Django, TOTP 2FA, Inwi VDC)' },
   { name: 'efootballdb.md', size: '2.4 KB', desc: 'eFootball DB Squad Builder & Analytics (efootballdb.info)' },
-  { name: 'skills.json', size: '2.2 KB', desc: 'Backend, Frontend, Databases & DevOps tech stack' },
+  { name: 'skills.json', size: '2.2 KB', desc: 'Backend, Databases, DevOps & Frontend tech stack' },
   { name: 'experience.md', size: '2.5 KB', desc: 'Career history at Disrupt, Freelance, and High Tech Vision' },
   { name: 'contact.sh', size: '0.8 KB', desc: 'Interactive communication channels & social links' },
 ];

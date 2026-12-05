@@ -108,7 +108,7 @@ function App() {
   }, [pageMode]);
 
   useEffect(() => {
-    const fullGreeting = "> whoami\nHicham Bel Houcin — Full-Stack Software Engineer\n> type 'help' to see commands";
+    const fullGreeting = "> whoami\nHicham Bel Houcin — Backend Software Engineer\n> type 'help' to see commands";
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) {
       setGreeting(fullGreeting);
@@ -388,7 +388,7 @@ function App() {
             <div className="terminal-output" ref={terminalOutputRef} role="region" aria-label="Terminal output" aria-live="off" onClick={(event) => { if (event.target === event.currentTarget && window.getSelection()?.isCollapsed) terminalInputRef.current?.focus(); }}>
               {!greetingCleared && <div className="shell-welcome">
                 <p className="shell-login">Portfolio Shell <span className="shell-muted">/ interactive session</span></p>
-                <p className="shell-welcome-name">Hicham Bel Houcin<span className="shell-muted"> · Full-Stack Software Engineer</span></p>
+                <p className="shell-welcome-name">Hicham Bel Houcin<span className="shell-muted"> · Backend Software Engineer</span></p>
                 <p className="shell-muted">Casablanca, Morocco · building systems from database to production.</p>
                 <p className="shell-start">Run <button type="button" className="shell-command-link" onClick={() => executeCommand('help')}>help</button> for commands, <button type="button" className="shell-command-link" onClick={() => executeCommand('ls')}>ls</button> to explore, or <button type="button" className="shell-command-link" onClick={() => executeCommand('projects')}>projects</button> to see my work.</p>
               </div>}
@@ -409,7 +409,7 @@ function App() {
             <div className="hero-copy reveal">
               <p className="eyebrow"><span className="availability-dot" /> Open to work <span className="eyebrow-divider">/</span> Casablanca, Morocco</p>
               <h1 id="hero-title">Hicham<br /><span>Bel Houcin</span></h1>
-              <p className="hero-role">Full-Stack Software Engineer <span>—</span> building products end to end.</p>
+              <p className="hero-role">Backend Software Engineer <span>—</span> also shipping full-stack with React &amp; Next.js.</p>
               <p className="hero-tagline">Building scalable backend systems, enterprise financial platforms, and data-driven web products with NestJS, Django, Next.js, and PostgreSQL.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects" onClick={(e) => { e.preventDefault(); scrollTo('projects'); }}>View my work <ArrowDownRight size={17} /></a>
@@ -475,7 +475,7 @@ function App() {
             <div className="section-aside reveal"><p className="section-kicker">01 / About</p><p className="aside-note">Curiosity meets<br />ownership.</p></div>
             <div className="section-main reveal">
               <h2>Engineering reliable systems, <em>from database to production.</em></h2>
-              <p className="about-copy">Full-Stack Software Engineer based in Casablanca, Morocco, with experience building backend systems, administrative platforms, client portals, and production web applications. Specializing in TypeScript, Python, NestJS, Django, Next.js, and PostgreSQL, with hands-on expertise in authentication, automated document workflows, and large-scale data migrations—including migrating 60,000 historical articles and metadata for L'Opinion.</p>
+              <p className="about-copy">Backend Software Engineer based in Casablanca, Morocco, with experience building backend systems, administrative platforms, client portals, and production web applications. Specializing in TypeScript, Python, NestJS, Django, Next.js, and PostgreSQL, with hands-on expertise in authentication, automated document workflows, and large-scale data migrations—including migrating 60,000 historical articles and metadata for L'Opinion.</p>
               <div className="highlight-row">{highlights.map((item, index) => <div className="highlight" key={item}><span>0{index + 1}</span><strong>{item}</strong></div>)}</div>
             </div>
           </div>
@@ -554,7 +554,7 @@ function App() {
           <div className="portfolio-shell section-grid">
             <div className="section-aside reveal"><p className="section-kicker">05 / Education</p><p className="aside-note">Learn by making.<br />Make with others.</p></div>
             <article className="section-main education-card reveal">
-              <p className="education-period">2021 — 2027 <span>EXPECTED</span></p><h2>1337 Coding School</h2><p className="education-meta">Khouribga <span>·</span> RNCP Level 6 in Application Development</p>
+              <p className="education-period">2021 – present <span>Expected 2027</span></p><h2>1337 Coding School</h2><p className="education-meta">Khouribga <span>·</span> RNCP Level 6 in Application Development</p>
               <p className="education-description">Intensive, peer-driven learning model specialized in software architecture and full-stack web engineering through hands-on projects.</p>
               <div className="education-stamp">1337<br /><span>CODING SCHOOL</span></div>
             </article>
@@ -575,7 +575,6 @@ function App() {
             <div className="contact-intro reveal"><p className="section-kicker">07 / Contact</p><h2>Have a good<br />problem to <em>solve?</em></h2><p>I’m open to new engineering challenges. Tell me what you’re building.</p>
               <div className="contact-links">
                 <a href={`mailto:${profile.email}`}><Mail size={16} />{profile.email}<ArrowUpRight size={14} /></a>
-                <a href="tel:+212676793918">{profile.phone}<ArrowUpRight size={14} /></a>
                 <a href={profile.website} target="_blank" rel="noreferrer">hicham-belhoucin.vercel.app<ArrowUpRight size={14} /></a>
                 {profile.github ? <a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} />GitHub<ArrowUpRight size={14} /></a> : <button className="social-placeholder" type="button" disabled title="Add a profile URL to profile.github in src/App.tsx" data-testid="button-github-placeholder"><Github size={16} />GitHub link — placeholder</button>}
                 {profile.linkedin ? <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} />LinkedIn<ArrowUpRight size={14} /></a> : <button className="social-placeholder" type="button" disabled title="Add a profile URL to profile.linkedin in src/App.tsx" data-testid="button-linkedin-placeholder"><Linkedin size={16} />LinkedIn link — placeholder</button>}
