@@ -52,7 +52,40 @@ export const experiences = [
     ],
   },
 ];
-export const projects = [
+export type CaseStudy = {
+  problem: string;
+  ownership: string[];
+  architecture: string;
+  /** Path to the architecture diagram image, served from the site root. */
+  diagram?: string;
+  diagramAlt: string;
+  keyDecision: string;
+  outcome: string;
+};
+
+// Section order shared by the Case Study dialog and the terminal project detail.
+export const caseStudySections = [
+  { key: 'problem', title: 'Problem' },
+  { key: 'ownership', title: 'My ownership' },
+  { key: 'architecture', title: 'Architecture' },
+  { key: 'keyDecision', title: 'Key decision' },
+  { key: 'outcome', title: 'Outcome' },
+] as const satisfies readonly { key: keyof CaseStudy; title: string }[];
+
+export type Project = {
+  number: string;
+  terminalFilename: string;
+  title: string;
+  caption: string;
+  companyOrRole: string;
+  description: string;
+  caseStudy: CaseStudy;
+  stack: string[];
+  links: { label: string; href: string }[];
+  note: string;
+};
+
+export const projects: Project[] = [
   {
     number: '01',
     terminalFilename: 'lopinion-migration.md',
@@ -60,14 +93,19 @@ export const projects = [
     caption: 'DIGITAL PUBLISHING & DATA PIPELINE',
     companyOrRole: 'Disrupt · Digital Newsroom Architecture',
     description: "Designed the complete NestJS publishing backend and built a custom Puppeteer pipeline that extracted and migrated 60,000 legacy articles and metadata without an export API.",
-    architecture: 'High-traffic news publishing platform and editorial CMS built with NestJS, Prisma, and PostgreSQL. Features scheduled publishing, digital newspaper flipbooks, podcasts, advertising campaign tracking, and Redis caching.',
-    achievements: [
-      'Migrated 60,000 historical articles and metadata using a custom Node.js & Puppeteer pipeline when the legacy provider had no export API',
-      'Designed and implemented the complete NestJS backend architecture from scratch with Prisma & PostgreSQL',
-      'Built article revisions, scheduled publishing, journalist RBAC, Google OAuth, and TOTP 2FA',
-      'Developed advertising campaign tracking (impressions & clicks) with automated scheduling and reporting',
-      'Engineered Redis caching, background job queues, sitemaps, and Google Analytics integration',
-    ],
+    caseStudy: {
+      problem: "L'Opinion needed a new publishing platform for its newsroom, and its 60,000 historical articles had to move with it. The previous publishing provider had no export functionality, so there was no official way to get the archive out.",
+      ownership: [
+        'I designed and built the backend from scratch with NestJS, Prisma and PostgreSQL.',
+        'I built the newsroom CMS by customising an existing frontend template, not by designing its UI from scratch.',
+        'I wrote the Node.js and Puppeteer migration pipeline and ran the 60,000-article migration.',
+        'I set up the production infrastructure: Redis caching, scheduled jobs, background processing and S3-compatible uploads.',
+      ],
+      architecture: 'A NestJS API over PostgreSQL (through Prisma) serves both the newsroom CMS and the public article APIs. Redis provides caching, and scheduled jobs handle timed publishing, newsletter sending and advertising campaign schedules. Media and newspaper PDFs go to S3-compatible storage. A separate one-off Node.js and Puppeteer pipeline read the legacy site and loaded the archive into the new database.',
+      diagramAlt: "Architecture of the L'Opinion platform: the newsroom CMS and the public website both call a NestJS API, which reads and writes PostgreSQL through Prisma, caches in Redis, runs scheduled jobs and stores media in S3-compatible storage. A separate migration pipeline uses Puppeteer to read the legacy site and writes the articles into PostgreSQL.",
+      keyDecision: "With no export API, I treated the legacy public site as the source of the data. Rather than copy articles by hand or wait for the old provider, I built a Puppeteer pipeline that crawled the archive, extracted each article with its metadata, and loaded it into the new schema.",
+      outcome: "All 60,000 historical articles and their metadata were migrated with zero data loss, and L'Opinion runs on the new platform at lopinion.ma.",
+    },
     stack: ['NestJS', 'Prisma', 'PostgreSQL', 'Redis', 'Puppeteer', 'Docker'],
     links: [{ label: 'Live Site', href: 'https://www.lopinion.ma/' }],
     note: 'Supports newsroom editorial workflows, scheduled publishing, podcasts, and flipbooks',
@@ -79,14 +117,18 @@ export const projects = [
     caption: 'ENTERPRISE FINANCIAL PLATFORM',
     companyOrRole: 'Disrupt · Enterprise Production',
     description: 'Enterprise multi-component financial management platform featuring a client portal, advisor onboarding, automated email document extraction, TOTP 2FA, and audit trails.',
-    architecture: 'A multi-component enterprise platform for financial management, fund information, client administration, and confidential document workflows. Deployed on Inwi enterprise Virtual Data Center with Docker, layered reverse proxies (Nginx & Caddy), and private PostgreSQL, Redis, and MinIO storage.',
-    achievements: [
-      'Built complete Django backend, client portal, and administrative backoffice from scratch',
-      'Implemented TOTP 2FA, JWT sessions, role-based access control, login throttling, and audit trails',
-      'Built automated email document extraction: authorized ingestion, PDF/Excel attachment parsing, client matching, and encrypted storage with signed URLs',
-      'Developed multi-step advisor onboarding with draft recovery, OTP verification, and administrative review',
-      'Integrated ASFIM fund performance data and KPI analytics with automated public APIs',
-    ],
+    caseStudy: {
+      problem: 'Valoris Management needed one platform for fund information, client administration and confidential document workflows, with security suited to financial data and documents arriving by email that had to reach the right client.',
+      ownership: [
+        'I built the complete Django backend, the client portal and the administrative backoffice.',
+        'I handled the production deployment.',
+        'The separate public-facing frontend was built by other developers, not by me.',
+      ],
+      architecture: "A Django backend serves the client portal, the administrative backoffice and public fund-data APIs. Authentication uses JWT sessions, TOTP two-factor authentication, role-based permissions, login throttling and audit trails. An email-ingestion workflow accepts documents from authorised senders, extracts PDF and Excel attachments and matches them to clients. Documents are stored encrypted in MinIO and served through signed URLs. It runs in Docker on Inwi's enterprise Virtual Data Center behind layered Nginx and Caddy reverse proxies, with PostgreSQL, Redis and MinIO as private services.",
+      diagramAlt: 'Architecture of the Valoris Management platform: the client portal, the administrative backoffice and the public website call a Django backend through reverse proxies. The backend uses private PostgreSQL, Redis and MinIO services. An email-ingestion workflow takes documents from authorised senders, extracts attachments, matches them to clients and stores them encrypted in MinIO, where they are served through signed URLs.',
+      keyDecision: 'For automated document intake, the system never guesses. Only authorised senders are ingested, and a document that cannot be matched to a client goes to a staff review queue instead of being filed automatically. Clients only ever reach a document through a signed URL.',
+      outcome: "The platform is in production on Inwi's enterprise Virtual Data Center, used by clients through the portal and by staff through the backoffice.",
+    },
     stack: ['Django', 'PostgreSQL', 'Redis', 'Docker', 'MinIO', 'Nginx', 'TOTP 2FA'],
     links: [],
     note: 'Deployed on Inwi Virtual Data Center with private microservices and WAF controls',
@@ -98,13 +140,18 @@ export const projects = [
     caption: 'INDEPENDENT PRODUCTION PRODUCT',
     companyOrRole: 'Independent Creator & Developer · Live Platform',
     description: 'Independent gaming data platform featuring an interactive squad builder, player comparisons, training allocation calculators, multilingual routes, and technical SEO.',
-    architecture: 'Independent gaming utility platform (efootballdb.info) built with TypeScript, React, Next.js, and Tailwind CSS. Features player card analytics, stat progression calculators, and an interactive squad builder.',
-    achievements: [
-      'Architected interactive squad builder with custom formation layouts and manager tactical playing styles',
-      'Engineered side-by-side player comparisons and progression algorithms with position rating math',
-      'Built search-engine-optimized player profile pages with localized metadata, hreflang, and JSON-LD',
-      'Deployed globally with Cloudflare, strict Content Security Policies, and performance optimization',
-    ],
+    caseStudy: {
+      problem: 'eFootball players want to look up player cards, compare them, plan training and build squads, and they find tools like these through search. I wanted to build that product myself and make its data discoverable.',
+      ownership: [
+        'I built and run it on my own as an independent product: frontend architecture, reusable UI components and the squad builder.',
+        'I source and ingest the player and card data and keep expanding the database.',
+        'I handle the technical SEO, Content Security Policy, Cloudflare configuration and deployment.',
+      ],
+      architecture: 'A TypeScript and React application with route-based pages for players, comparisons, squads, rankings, managers and packs, in English and Arabic. It is built on a structured player and card data set, with progression and position-rating calculations running on that data. The site is served through Cloudflare with a strict Content Security Policy.',
+      diagramAlt: 'Architecture of eFootball DB: player and card data is sourced and ingested into a structured data set, which feeds a TypeScript and React application with player, comparison, squad builder and ranking pages in English and Arabic. The site is served to visitors and search engines through Cloudflare.',
+      keyDecision: 'I made every player page a crawlable, localised page with its own canonical URL, hreflang links, localised metadata, JSON-LD and sitemap entry, so search engines can index the database instead of seeing a single interactive app.',
+      outcome: 'eFootball DB is live at efootballdb.info and actively developed, and search engines have started indexing it.',
+    },
     stack: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Cloudflare', 'Technical SEO'],
     links: [{ label: 'Live App', href: 'https://efootballdb.info' }],
     note: 'Live independent product with comprehensive player data models and indexing',

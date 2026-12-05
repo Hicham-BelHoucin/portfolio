@@ -384,6 +384,12 @@ body { background: var(--page); color: var(--ink); }
   color: var(--ink);
   margin-bottom: 1.4rem;
 }
+.case-study-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1.4rem;
+}
 .case-study-section-title {
   font: 600 .72rem var(--app-font-mono);
   letter-spacing: .1em;
