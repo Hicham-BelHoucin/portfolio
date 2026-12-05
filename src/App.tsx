@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronUp, Github, Lin
 import { useModalAccessibility } from '@/hooks/use-modal-accessibility';
 import { resolveTerminalFile } from '@/lib/terminal-files';
 
-import { profile, navItems, highlights, experiences, projects, skillGroups, virtualFiles, terminalCommands, sectionTargets } from '@/lib/portfolio-data';
+import { profile, navItems, highlights, experiences, projects, caseStudySections, skillGroups, virtualFiles, terminalCommands, sectionTargets } from '@/lib/portfolio-data';
 import { ShellPrompt, TerminalContent, type TerminalContentKind } from '@/components/terminal-content';
 
 function App() {
@@ -651,15 +651,25 @@ function App() {
             <h3 id="case-study-title">{activeModalProject.title}</h3>
             <p className="case-study-meta">{activeModalProject.companyOrRole}</p>
 
-            <p className="case-study-section-title">Overview &amp; Architecture</p>
-            <p className="case-study-overview">{activeModalProject.architecture}</p>
-
-            <p className="case-study-section-title">Key Technical Accomplishments</p>
-            <ul className="case-study-bullets">
-              {activeModalProject.achievements.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
+            {caseStudySections.map(({ key, title }) => {
+              const caseStudy = activeModalProject.caseStudy;
+              const content = caseStudy[key];
+              return (
+                <section key={key} aria-labelledby={`case-study-${key}`}>
+                  <h4 id={`case-study-${key}`} className="case-study-section-title">{title}</h4>
+                  {Array.isArray(content) ? (
+                    <ul className="case-study-bullets">
+                      {content.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  ) : (
+                    <p className="case-study-overview">{content}</p>
+                  )}
+                  {key === 'architecture' && caseStudy.diagram && (
+                    <img className="case-study-diagram" src={caseStudy.diagram} alt={caseStudy.diagramAlt} />
+                  )}
+                </section>
+              );
+            })}
 
             <p className="case-study-section-title">Technologies &amp; Infrastructure</p>
             <div className="case-study-stack">

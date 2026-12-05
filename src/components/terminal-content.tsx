@@ -1,6 +1,5 @@
-import { experiences, highlights, profile, projects, skillGroups, virtualFiles } from '@/lib/portfolio-data';
+import { caseStudySections, experiences, highlights, profile, projects, skillGroups, virtualFiles, type Project } from '@/lib/portfolio-data';
 
-type Project = typeof projects[number];
 export type TerminalContentKind = 'help' | 'ls' | 'whoami' | 'about' | 'experience' | 'projects' | 'skills' | 'education' | 'languages' | 'contact' | 'project';
 
 const commands = [
@@ -50,8 +49,15 @@ export function TerminalContent({ kind, project, onCommand, onProject }: {
   if (kind === 'project' && project) return <div className="shell-result">
     <p className="shell-heading">{project.title}</p>
     <p className="shell-muted">{project.companyOrRole}</p>
-    <p>{project.architecture}</p>
-    <ul className="shell-bullets">{project.achievements.map((item) => <li key={item}>{item}</li>)}</ul>
+    {caseStudySections.map(({ key, title }) => {
+      const content = project.caseStudy[key];
+      return <div key={key}>
+        <p className="shell-muted">## {title}</p>
+        {Array.isArray(content)
+          ? <ul className="shell-bullets">{content.map((item) => <li key={item}>{item}</li>)}</ul>
+          : <p>{content}</p>}
+      </div>;
+    })}
     <p><span className="shell-muted">stack </span>{project.stack.join(' · ')}</p>
     <div className="shell-links">
       <button type="button" className="shell-command-link" onClick={() => onProject(project)}>Read case study ↗</button>
