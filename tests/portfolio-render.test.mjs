@@ -31,8 +31,8 @@ test('the initial portfolio includes career and project content without a mode s
     assert.ok(html.includes(`id="${section}"`), `Missing initial section: ${section}`);
   }
   assert.ok(html.includes('Valoris Management'));
-  assert.ok(html.includes('Request CV'));
-  assert.ok(!html.includes('Download CV'));
+  assert.ok(html.includes('Download CV'));
+  assert.ok(!html.includes('Request CV'));
 });
 
 test('a project deep link initially renders the classic project section', () => {
