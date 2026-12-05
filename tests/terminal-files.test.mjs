@@ -13,18 +13,17 @@ test("L'Opinion title shortcut and migration filename resolve consistently", () 
   assert.equal(resolveTerminalFile('lopinion-migration.md'), 'lopinion');
 });
 
-test('video auto-poster opens the automation project, not the automotive project', () => {
-  assert.equal(resolveTerminalFile('video-auto-poster.py'), 'video');
-  assert.equal(resolveTerminalFile('shorts'), 'video');
-  assert.equal(resolveTerminalFile('autoreliability.md'), 'automotive');
-});
-
 test('command input accepts case and surrounding whitespace', () => {
   assert.equal(resolveTerminalFile('  EFOOTBALLDB.MD  '), 'efootball');
 });
 
 test('unknown filenames cannot accidentally match projects or object prototypes', () => {
-  for (const name of ['', 'invalid.md', 'evaluation.md', 'automatic.txt', 'about-me.md', 'constructor', '__proto__']) {
+  for (const name of [
+    '', 'invalid.md', 'evaluation.md', 'automatic.txt', 'about-me.md', 'constructor', '__proto__',
+    'video-auto-poster.py', 'video-auto-poster', 'shorts', 'video',
+    'autoreliability.md', 'autoreliability', 'auto',
+    'british-arab-community.md', 'british-arab-community', 'streaming', 'british',
+  ]) {
     assert.equal(resolveTerminalFile(name), undefined);
   }
 });

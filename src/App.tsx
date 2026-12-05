@@ -535,7 +535,7 @@ function App() {
                   <p className="project-placeholder-note">{project.note}</p>
                 </div>
               </article>)}
-              <article className="coming-card reveal"><span className="section-kicker">07 / In progress</span><div className="coming-mark">+</div><div><h3>Something is taking shape.</h3><p>Active exploration in AI-assisted pipelines and new tools.</p></div><span className="coming-foot">NEW RELEASES SOON</span></article>
+              <article className="coming-card reveal"><span className="section-kicker">04 / In progress</span><div className="coming-mark">+</div><div><h3>Something is taking shape.</h3><p>Active exploration in AI-assisted pipelines and new tools.</p></div><span className="coming-foot">NEW RELEASES SOON</span></article>
             </div>
           </div>
           <p className="project-notice" aria-live="polite">{projectNotice}</p>

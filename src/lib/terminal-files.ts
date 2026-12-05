@@ -1,11 +1,8 @@
 // Stable virtual filenames and explicit aliases avoid ambiguous substring matches.
 export const projectFiles = [
-  { id: 'valoris', filename: 'valoris-management.md', aliases: ['valoris', 'valoris-management'] },
   { id: 'lopinion', filename: 'lopinion-migration.md', aliases: ["l'opinion", 'lopinion', 'lopinion-migration'] },
+  { id: 'valoris', filename: 'valoris-management.md', aliases: ['valoris', 'valoris-management'] },
   { id: 'efootball', filename: 'efootballdb.md', aliases: ['efootball', 'efootballdb'] },
-  { id: 'automotive', filename: 'autoreliability.md', aliases: ['auto', 'autoreliability'] },
-  { id: 'streaming', filename: 'british-arab-community.md', aliases: ['british', 'streaming', 'british-arab-community'] },
-  { id: 'video', filename: 'video-auto-poster.py', aliases: ['shorts', 'video', 'video-auto-poster'] },
 ] as const;
 
 export function resolveTerminalFile(input: string): string | undefined {
