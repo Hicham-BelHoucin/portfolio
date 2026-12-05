@@ -554,7 +554,7 @@ function App() {
           <div className="portfolio-shell section-grid">
             <div className="section-aside reveal"><p className="section-kicker">05 / Education</p><p className="aside-note">Learn by making.<br />Make with others.</p></div>
             <article className="section-main education-card reveal">
-              <p className="education-period">2021 — 2027 <span>EXPECTED</span></p><h2>1337 Coding School</h2><p className="education-meta">Khouribga <span>·</span> RNCP Level 6 in Application Development</p>
+              <p className="education-period">2021 – present <span>Expected 2027</span></p><h2>1337 Coding School</h2><p className="education-meta">Khouribga <span>·</span> RNCP Level 6 in Application Development</p>
               <p className="education-description">Intensive, peer-driven learning model specialized in software architecture and full-stack web engineering through hands-on projects.</p>
               <div className="education-stamp">1337<br /><span>CODING SCHOOL</span></div>
             </article>

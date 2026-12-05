@@ -88,8 +88,8 @@ export function TerminalContent({ kind, project, onCommand, onProject }: {
 
   if (kind === 'education') return <div className="shell-result">
     <p className="shell-heading">1337 Coding School / 42 Network</p>
-    <p>RNCP Level 6 in Application Development</p>
-    <p className="shell-muted">Khouribga, Morocco · 2021–2027 (expected)</p>
+    <p>RNCP Level 6 in Application Development, expected 2027</p>
+    <p className="shell-muted">Khouribga, Morocco · 2021 – present</p>
     <p>Peer-driven learning through software architecture, UNIX systems, and full-stack projects.</p>
   </div>;
 
