@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" font-family="Manrope, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>eFootball DB architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#62636c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="598" height="508" rx="12" fill="#f8f6f0" stroke="#d9d5ca" stroke-width="2"/>
+
+  <g fill="none" stroke="#62636c" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M300 82 V118"/>
+    <path d="M300 178 V214"/>
+    <path d="M300 288 V322"/>
+    <path d="M195 382 V428"/>
+    <path d="M405 382 V428"/>
+  </g>
+
+  <g stroke-width="2">
+    <rect x="100" y="24" width="400" height="58" rx="8" fill="#ffffff" stroke="#62636c"/>
+    <rect x="100" y="120" width="400" height="58" rx="8" fill="#ecebfb" stroke="#5958d7"/>
+    <rect x="100" y="216" width="400" height="72" rx="8" fill="#ecebfb" stroke="#5958d7"/>
+    <rect x="100" y="324" width="400" height="58" rx="8" fill="#ffffff" stroke="#5958d7"/>
+    <rect x="100" y="430" width="190" height="58" rx="8" fill="#ffffff" stroke="#62636c"/>
+    <rect x="310" y="430" width="190" height="58" rx="8" fill="#ffffff" stroke="#62636c"/>
+  </g>
+
+  <g text-anchor="middle" fill="#20232e" font-size="15" font-weight="700">
+    <text x="300" y="50">Data sourcing</text>
+    <text x="300" y="146">Structured data set</text>
+    <text x="300" y="242">TypeScript + React app</text>
+    <text x="300" y="350">Cloudflare</text>
+    <text x="195" y="456">Visitors</text>
+    <text x="405" y="456">Search engines</text>
+  </g>
+  <g text-anchor="middle" fill="#4a4b54" font-size="12">
+    <text x="300" y="69">player and card data</text>
+    <text x="300" y="165">players · cards · progression · position ratings</text>
+    <text x="300" y="261">players · compare · squad builder · rankings</text>
+    <text x="300" y="278">English + Arabic routes</text>
+    <text x="300" y="369">serves the site · strict Content Security Policy</text>
+    <text x="195" y="475">EN / AR pages</text>
+    <text x="405" y="475">hreflang · JSON-LD · sitemap</text>
+  </g>
+  <g fill="#4a4b54" font-size="12" font-style="italic">
+    <text x="308" y="105">ingest</text>
+  </g>
+</svg>
