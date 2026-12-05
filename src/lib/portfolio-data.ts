@@ -1,9 +1,8 @@
 export const profile = {
   name: 'Hicham Bel Houcin',
   email: 'belhoucin.hicham@gmail.com',
-  phone: '+212 676793918',
   website: 'https://hicham-belhoucin.vercel.app',
-  cvTarget: '',
+  cvTarget: '/cv.pdf',
   github: 'https://github.com/Hicham-BelHoucin',
   linkedin: 'https://www.linkedin.com/in/hicham-bel-houcin/',
 };

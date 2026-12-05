@@ -14,7 +14,7 @@ const commands = [
   ['education', '1337 Coding School'],
   ['languages', 'Spoken languages'],
   ['contact', 'Email and social profiles'],
-  ['resume', 'Request a copy of my CV'],
+  ['resume', 'Download my CV (PDF)'],
   ['pwd', 'Print the current virtual directory'],
   ['history', 'Show this session’s commands'],
   ['theme', 'Toggle the color scheme'],
@@ -62,7 +62,7 @@ export function TerminalContent({ kind, project, onCommand, onProject }: {
   if (kind === 'whoami' || kind === 'about') return <div className="shell-result">
     <p className="shell-heading">{profile.name}</p>
     <dl className="shell-properties">
-      <div><dt>role</dt><dd>Full-Stack Software Engineer</dd></div>
+      <div><dt>role</dt><dd>Backend Software Engineer</dd></div>
       <div><dt>location</dt><dd>Casablanca, Morocco</dd></div>
       <div><dt>focus</dt><dd>Backend systems, enterprise platforms, data-driven products</dd></div>
       <div><dt>status</dt><dd className="shell-success">Open to engineering opportunities</dd></div>
@@ -97,7 +97,6 @@ export function TerminalContent({ kind, project, onCommand, onProject }: {
 
   if (kind === 'contact') return <dl className="shell-result shell-properties">
     <div><dt>email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
-    <div><dt>phone</dt><dd><a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></dd></div>
     <div><dt>github</dt><dd><a href={profile.github} target="_blank" rel="noreferrer">{profile.github.replace('https://', '')}</a></dd></div>
     <div><dt>linkedin</dt><dd><a href={profile.linkedin} target="_blank" rel="noreferrer">{profile.linkedin.replace('https://www.', '')}</a></dd></div>
   </dl>;
